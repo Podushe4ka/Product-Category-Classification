@@ -1,0 +1,3 @@
+# Keep the server MLflow version aligned with the uv-locked notebook client.
+mlflow==3.17.2
+boto3>=1.35,<2
