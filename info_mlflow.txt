@@ -1,0 +1,3 @@
+[[mlflow]]
+s3_path = "d.baryshev/mlflow/1"
+experiment_name = "product-category-classification"

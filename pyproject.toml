@@ -1,0 +1,28 @@
+[project]
+name = "product-category-classification"
+version = "0.1.0"
+description = "Product category classification with TF-IDF and multimodal blending"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2.1,<3",
+    "pandas>=2.2,<4",
+    "pyarrow>=18,<25",
+    "scipy>=1.14,<2",
+    "scikit-learn>=1.6,<2",
+    "torch>=2.6,<3",
+    "transformers>=4.48,<6",
+    "pillow>=11,<13",
+    "requests>=2.32,<3",
+    "tqdm>=4.67,<5",
+    "mlflow>=3.0,<4",
+    "boto3>=1.35,<2",
+    "python-dotenv>=1.0,<2",
+    "matplotlib>=3.9,<4",
+    "seaborn>=0.13,<1",
+    "ipykernel>=6.29,<8",
+    "jupyter>=1.1,<2",
+    "pyvis>=0.3.2",
+]
+
+[tool.uv]
+package = false

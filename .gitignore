@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+mlruns/
+mlflow_docker/mlflow_data/
+cache/
+old/
+data/
+artifacts/
