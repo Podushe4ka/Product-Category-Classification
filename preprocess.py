@@ -54,7 +54,7 @@ def preprocess_frame(df: pd.DataFrame, *, labeled: bool | None = None) -> pd.Dat
 
 
 def load_data(train_path: str | Path = TRAIN_PATH, test_path: str | Path = TEST_PATH,
-              *, debug_n: int | None = None, deduplicate: bool = True,
+              *, debug_n: int | None = None, deduplicate: bool = False,
               seed: int = SEED) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Load train/test, normalize fields, optionally sample train and trim test.
 
