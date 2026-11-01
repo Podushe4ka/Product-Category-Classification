@@ -2,6 +2,8 @@
 
 Проект классифицирует карточки товаров по `category_ind`. Источники данных — `data/train.parquet.snappy`, `data/test.parquet.snappy`; справочник иерархии — `tree.csv`.
 
+## [Ссылка на презентацию](https://docs.google.com/presentation/d/1mMe-i7YxwkKbCZMUOM2ykE8jnGeqHMMTj3iImIySxEE/edit?usp=sharing)
+
 ## Структура проекта
 
 - `preprocess.py` — общая загрузка, нормализация текстовых полей и извлечение признаков из URL.
@@ -18,9 +20,9 @@
 ```bash
 uv sync
 cp .env.example .env
-# заполните этот каталог своим S3-конфигом в .env, затем:
+# заполните своим S3-конфигом файл .env, затем:
 cd mlflow_docker
-# заполните этот каталог своим S3-конфигом в .env, затем:
+# заполните этот каталог своим S3-конфигом в mlflow_docker/.env, затем:
 docker compose up --build -d
 ```
 
