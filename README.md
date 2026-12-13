@@ -4,6 +4,50 @@
 
 ## [Ссылка на презентацию](https://docs.google.com/presentation/d/1mMe-i7YxwkKbCZMUOM2ykE8jnGeqHMMTj3iImIySxEE/edit?usp=sharing)
 
+## Запуск API из чистого клона
+
+Версия `v1` использует модель из `submission_best.csv`. MLP с одним скрытым слоем обучена 25 эпох. Она получает текстовый вектор RuBERT, признаки заполненности полей и вектор изображения CLIP. Итоговый класс выбирается по максимуму суммы вероятностей: 20% MLP и 80% URL-бейзлайна.
+
+Для развертывания нужны Docker, Python 3 и два файла версии `v1` в бакете `d.baryshev`.
+
+| Локальный файл для загрузки | Ключ объекта в MinIO |
+|---|---|
+| `artifacts/best_model.pkl` | `project/v1/best_model.pkl` |
+| `artifacts/baseline_bundle.pkl` | `project/v1/baseline_bundle.pkl` |
+
+Бот передаёт `PORT` и `MINIO_URLS_FILE` автоматически. Для ручного запуска из чистого клона укажите JSON со ссылками для этих двух ключей:
+
+```bash
+PORT=8000 MINIO_URLS_FILE=/путь/к/urls.json bash deploy.sh
+```
+
+Если оба файла уже лежат в `artifacts/`, достаточно `PORT=8000 bash deploy.sh`. Скрипт проверяет SHA-256 весов. При первой сборке Docker скачивает CPU-версию PyTorch и фиксированные ревизии RuBERT и CLIP. Для сборки нужен интернет. Контейнер запускается в фоне и загружает модели с локального диска.
+
+```bash
+curl -fsS http://localhost:8000/health
+curl -fsS http://localhost:8000/predict -H 'Content-Type: application/json' \
+  -d '{"name":"Чайник электрический","description":"Объём 1,7 л","model":"","type_prefix":"чайник","vendor":"","url":"","image_url":""}'
+```
+
+`GET /health` доступен после загрузки моделей. `POST /predict` возвращает один целочисленный `category_ind` из `tree.csv`. Если изображение недоступно, модель использует вектор белой картинки и флаг отсутствия изображения.
+
+## Архитектура решения
+
+```mermaid
+flowchart TD
+    Data["Train Parquet и tree.csv"] --> Training["baseline.ipynb и best.ipynb"]
+    Training --> MLflow["MLflow: метрики и веса"]
+    Training --> Kaggle["Test Parquet → submission_best.csv → Kaggle"]
+    MLflow --> MinIO["MinIO: project/v1"]
+    MinIO --> Deploy["deploy.sh → Docker с FastAPI"]
+    Deploy --> API["POST /predict"]
+    API --> URL["URL → TF-IDF → SGDClassifier"]
+    API --> MLP["Текст → RuBERT, изображение → CLIP, флаги → MLP"]
+    URL -->|80%| Mix["Сумма вероятностей"]
+    MLP -->|20%| Mix
+    Mix --> Category["argmax → category_ind"]
+```
+
 ## Структура проекта
 
 - `preprocess.py` — общая загрузка, нормализация текстовых полей и извлечение признаков из URL.

@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements-api.txt
+!app.py
+!preprocess.py
+!tree.csv
